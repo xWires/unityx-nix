@@ -1,6 +1,10 @@
 {
 	stdenv,
 	pkgs,
+	nux,
+	plotinus,
+	unity-misc,
+	windowck-plugin,
 }:
 
 stdenv.mkDerivation {
@@ -14,21 +18,31 @@ stdenv.mkDerivation {
 		hash = "sha256-RCTYRCzDB3eNyZqU/MBvydKQCbQpYqFDYUTZCUa6boM=";
 	};
 
+	nativeBuildInputs = [
+		pkgs.cmake
+		pkgs.pkg-config
+	];
+
 	buildInputs = with pkgs; [
 		appstream-glib
+		bamf
 		cairo
-		cmake
 		dee
 		geis
 		glib
 		gtk3
 		json-glib
+		libdbusmenu
+		libindicator-gtk3
 		libnotify
+		libsigcxx
 		libstartup_notification
 		nemo
 		networkmanagerapplet
-		# nux - https://gitlab.com/ubuntu-unity/unity-x/nux
-		pkg-config
+		nux
+		plotinus
+		unity-misc
+		windowck-plugin
 		xfce.xfce4-panel
 		xorg.libX11
 		xorg.libXfixes
