@@ -1,9 +1,9 @@
 {
 	stdenv,
 	pkgs,
+	libunity,
 	nux,
 	plotinus,
-	unity-misc,
 	windowck-plugin,
 }:
 
@@ -26,6 +26,7 @@ stdenv.mkDerivation {
 	buildInputs = with pkgs; [
 		appstream-glib
 		bamf
+		boost
 		cairo
 		dee
 		geis
@@ -37,11 +38,11 @@ stdenv.mkDerivation {
 		libnotify
 		libsigcxx
 		libstartup_notification
+		libunity
 		nemo
 		networkmanagerapplet
 		nux
 		plotinus
-		unity-misc
 		windowck-plugin
 		xfce.xfce4-panel
 		xorg.libX11

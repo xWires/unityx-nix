@@ -4,9 +4,9 @@ let
 in
 rec {
 	glewmx = pkgs.callPackage ./glewmx.nix { };
+	libunity = pkgs.callPackage ./libunity.nix { };
 	nux = pkgs.callPackage ./nux.nix { inherit glewmx; };
 	plotinus = pkgs.callPackage ./plotinus.nix { };
-	unity-misc = pkgs.callPackage ./unity-misc.nix { };
-	unityx = pkgs.callPackage ./unityx.nix { inherit nux; inherit plotinus; inherit unity-misc; inherit windowck-plugin; };
+	unityx = pkgs.callPackage ./unityx.nix { inherit libunity; inherit nux; inherit plotinus; inherit windowck-plugin; };
 	windowck-plugin = pkgs.callPackage ./windowck-plugin.nix { };
 }
