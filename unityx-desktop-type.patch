@@ -1,0 +1,10 @@
+diff --git a/unityx/xsessions/unityx.desktop b/unityx/xsessions/unityx.desktop
+index 26c2054..b067f23 100644
+--- a/unityx/xsessions/unityx.desktop
++++ b/unityx/xsessions/unityx.desktop
+@@ -2,4 +2,4 @@
+ Name=UnityX
+ Comment=Unity: 10, eXtendable
+ Exec=unityx
+-Type=Application
++Type=XSession

@@ -1,6 +1,7 @@
 {
 	stdenv,
 	pkgs,
+	lib,
 	libunity,
 	nux,
 	plotinus,
@@ -20,6 +21,7 @@ stdenv.mkDerivation {
 
 	patches = [
 	  ./unityx-bamf_name.patch
+	  ./unityx-desktop-type.patch
 		./unityx-includes.patch
 		./unityx-xsession-location.patch
 	];
@@ -49,9 +51,6 @@ stdenv.mkDerivation {
 		networkmanagerapplet
 		nux
 		plotinus
-		python313Packages.psutil
-		python313Packages.pydbus
-		python313Packages.pyyaml
 		windowck-plugin
 		xfce.xfce4-panel
 		xorg.libX11
@@ -73,5 +72,16 @@ stdenv.mkDerivation {
 	postInstall = ''
     substituteInPlace $out/bin/unityx \
       --replace-fail "bamf_name" "\"${pkgs.bamf}/libexec/bamf/bamfdaemon\""
+
+    wrapProgram $out/bin/unityx \
+      --set PATH ${lib.makeBinPath [
+        pkgs.python313Packages.psutil
+    		pkgs.python313Packages.pydbus
+    		pkgs.python313Packages.pyyaml
+      ]}
 	'';
+
+	passthru = {
+	  providedSessions = [ "unityx" ];
+	};
 }
