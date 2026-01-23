@@ -14,7 +14,7 @@
 
       overlays = forAllSystems (system:
         let pkgs = nixpkgs.legacyPackages.${system};
-        in import ./. { inherit pkgs; }
+        in final: prev: { unityxPkgs = import ./. { inherit pkgs; }; }
       );
 
       nixosModules = forAllSystems (system:
