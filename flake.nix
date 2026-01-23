@@ -13,15 +13,9 @@
         import ./. { inherit pkgs; }
       );
 
-      overlays = forAllSystems (pkgs:
-        let
-          unityxPkgs = import ./. { inherit pkgs; };
-        in {
-          default = final: prev: {
-            unityx = unityxPkgs;
-          };
-        }
-      );
+      overlays = {
+        default = final: prev: import ./. { pkgs = nixpkgs; };
+      };
 
       nixosModules = {
         default = import ./nixos { overlay = self.overlays.default; };
