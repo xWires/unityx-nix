@@ -39,7 +39,7 @@ stdenv.mkDerivation {
 		intltool
 		libtool
 		pkg-config
-		python2
+		python3
 		vala
 	];
 
@@ -54,7 +54,7 @@ stdenv.mkDerivation {
 		
 		intltoolize -f
 		autoreconf -vfi
-		./configure --prefix=$out --disable-static --enable-headless-tests PYTHON=python2
+		./configure --prefix=$out --disable-static --enable-headless-tests PYTHON=python3
 	'';
 
 	buildPhase = ''
