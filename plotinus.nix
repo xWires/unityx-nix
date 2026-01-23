@@ -25,4 +25,8 @@ stdenv.mkDerivation {
 		gtk3
 		vala
 	];
+
+	cmakeFlags = [
+	  "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
+	];
 }
