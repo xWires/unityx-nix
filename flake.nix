@@ -3,22 +3,22 @@
     nixpkgs.url = "https://github.com/NixOS/nixpkgs/tarball/nixos-25.05";
   };
 
-  outputs = { self, nixpkgs }:
+  outputs = { self, nixpkgs, ... }:
     let
-      forAllSystems = f: nixpkgs.lib.genAttrs [ "x86_64-linux" ] (system:
-        f (import nixpkgs { inherit system; })
-      );
+      forAllSystems = nixpkgs.lib.genAttrs [ "x86_64-linux" ];
     in {
-      packages = forAllSystems (pkgs:
-        import ./. { inherit pkgs; }
+      packages = forAllSystems (system:
+        let pkgs = nixpkgs.legacyPackages.${system};
+        in import ./. { inherit pkgs; }
       );
 
-      overlays = {
-        default = final: prev: import ./. { pkgs = nixpkgs; };
-      };
+      overlays = forAllSystems (system:
+        let pkgs = nixpkgs.legacyPackages.${system};
+        in import ./. { inherit pkgs; }
+      );
 
-      nixosModules = {
-        default = import ./nixos { overlay = self.overlays.default; };
-      };
+      nixosModules = forAllSystems (system:
+        import ./nixos { overlay = self.overlays.${system}; }
+      );
     };
 }
