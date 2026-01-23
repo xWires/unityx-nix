@@ -1,0 +1,5 @@
+{ overlay }:
+
+{
+  nixpkgs.overlays = [ overlay ];
+}

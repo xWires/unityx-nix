@@ -22,5 +22,9 @@
           };
         }
       );
+
+      nixosModules = {
+        default = import ./nixos { overlay = self.overlays.default; };
+      };
     };
 }
