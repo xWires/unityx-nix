@@ -19,11 +19,10 @@ stdenv.mkDerivation {
 	pname = "nux";
 	version = "1.0.0";
 
-	src = pkgs.fetchFromGitLab {
-		owner = "ubuntu-unity";
-		repo = "unity-x/nux";
-		rev = "a1cd0bd379000ab8aa159aec48dfae87edb6ad9f";
-		hash = "sha256-L2qUwGP2AiIKu5gyOMO++F1qFO5e+zCBvFAB8HVZ8tg=";
+	src = pkgs.fetchgit {
+		url = "https://git.launchpad.net/ubuntu/+source/nux";
+		rev = "04631bbdb2b3401ffa8f2c3fc8c178316a4f5c50";
+		hash = "sha256-vL2ALFdU7uGnnXF+pCETRhiO3NCjnsYbN4RA7sLfmMQ=";
 	};
 
 	nativeBuildInputs = with pkgs; [
@@ -38,6 +37,7 @@ stdenv.mkDerivation {
 		boost
 		cairo
 		gdk-pixbuf
+		geis
 		glewmx
 		glib
 		ibus
@@ -66,14 +66,17 @@ stdenv.mkDerivation {
 	];
 
 	configurePhase = ''
-		mkdir m4
-		cp ${ac_doxygen_m4} m4/ac_doxygen.m4
-		cp ${gcov_m4} m4/gcov.m4
+		patch -p1 < debian/patches/no-Werror.patch
 		
-		./autogen.sh --prefix=$out --enable-examples=no --enable-tests=no --enable-gputests=no
+		./autogen.sh
+		./configure --prefix=$out
 	'';
 
 	buildPhase = ''
-		make -j$(nproc)
+	  make -j$(nproc)
+	'';
+
+	installPhase = ''
+    make install
 	'';
 }

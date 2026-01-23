@@ -1,0 +1,20 @@
+diff --git a/unityx/unityx b/unityx/unityx
+index 9cfa0e3..f3390dd 100755
+--- a/unityx/unityx
++++ b/unityx/unityx
+@@ -31,15 +31,6 @@ subprocess.run(['dbus-update-activation-environment', '--all', '--systemd', 'DBU
+ 
+ arch = subprocess.run(["uname", "-m"], shell=False, stdout=subprocess.PIPE).stdout.strip().decode("utf-8")
+ 
+-if os.path.exists(f'/usr/lib/{arch}-linux-gnu/bamf/bamfdaemon'):
+-    bamf_name = f'/usr/lib/{arch}-linux-gnu/bamf/bamfdaemon'
+-elif os.path.exists(f'/usr/lib/bamf/bamfdaemon'):
+-    bamf_name = f'/usr/lib/bamf/bamfdaemon'
+-elif os.path.exists(f'/usr/local/lib/{arch}-linux-gnu/bamf/bamfdaemon'):
+-    bamf_name = f'/usr/local/lib/{arch}-linux-gnu/bamf/bamfdaemon'
+-elif os.path.exists(f'/usr/local/lib/bamf/bamfdaemon'):
+-    bamf_name = f'/usr/local/lib/bamf/bamfdaemon'
+-
+ subprocess.Popen(bamf_name, shell=False)
+ 
+ time.sleep(1)

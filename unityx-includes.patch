@@ -1,0 +1,24 @@
+diff --git a/unity-shared/StandaloneWindowManager.cpp b/unity-shared/StandaloneWindowManager.cpp
+index 43eef13..f1dfdf2 100644
+--- a/unity-shared/StandaloneWindowManager.cpp
++++ b/unity-shared/StandaloneWindowManager.cpp
+@@ -23,6 +23,7 @@
+ #include <sstream>
+ #include "StandaloneWindowManager.h"
+ #include "UScreen.h"
++#include <algorithm>
+ 
+ // Entirely stubs for now, unless we need this functionality at some point
+ 
+diff --git a/unity-shared/UnityWindowStyle.h b/unity-shared/UnityWindowStyle.h
+index 8471a0f..24bb45e 100644
+--- a/unity-shared/UnityWindowStyle.h
++++ b/unity-shared/UnityWindowStyle.h
+@@ -24,6 +24,7 @@
+ 
+ #include <sigc++/sigc++.h>
+ #include <Nux/Nux.h>
++#include <unordered_map>
+ 
+ #include "RawPixel.h"
+ 

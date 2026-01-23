@@ -1,0 +1,10 @@
+diff --git a/unityx/CMakeLists.txt b/unityx/CMakeLists.txt
+index 1a39e94..da07617 100644
+--- a/unityx/CMakeLists.txt
++++ b/unityx/CMakeLists.txt
+@@ -6,4 +6,4 @@ install(FILES indicators/unityx-indicator-sound PERMISSIONS OWNER_READ OWNER_WRI
+ install(FILES vol/unityx-vol-handler PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE DESTINATION ${CMAKE_INSTALL_BINDIR})
+ 
+ # Install UnityX xsession
+-install(FILES xsessions/unityx.desktop DESTINATION /usr/share/xsessions)
++install(FILES xsessions/unityx.desktop DESTINATION share/xsessions)

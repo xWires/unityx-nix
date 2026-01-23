@@ -18,15 +18,21 @@ stdenv.mkDerivation {
 		hash = "sha256-RCTYRCzDB3eNyZqU/MBvydKQCbQpYqFDYUTZCUa6boM=";
 	};
 
-	nativeBuildInputs = [
-		pkgs.cmake
-		pkgs.pkg-config
+	patches = [
+	  ./unityx-bamf_name.patch
+		./unityx-includes.patch
+		./unityx-xsession-location.patch
+	];
+
+	nativeBuildInputs = with pkgs; [
+		cmake
+		pkg-config
 	];
 
 	buildInputs = with pkgs; [
 		appstream-glib
 		bamf
-		boost
+		boost177
 		cairo
 		dee
 		geis
@@ -43,6 +49,9 @@ stdenv.mkDerivation {
 		networkmanagerapplet
 		nux
 		plotinus
+		python313Packages.psutil
+		python313Packages.pydbus
+		python313Packages.pyyaml
 		windowck-plugin
 		xfce.xfce4-panel
 		xorg.libX11
@@ -51,4 +60,20 @@ stdenv.mkDerivation {
 		xorg.libXrender
 		zeitgeist
 	];
+
+	cmakeFlags = [
+	  # "-DCMAKE_CXX_STANDARD=11"
+	  # "-DCMAKE_CXX_STANDARD_REQUIRED=ON"
+	  # "-DCMAKE_CXX_EXTENSIONS=OFF"
+	  "-DGSETTINGS_LOCALINSTALL=ON"
+	];
+
+	buildPhase = ''
+		make -j$(nproc)
+	'';
+
+	postInstall = ''
+    substituteInPlace $out/bin/unityx \
+      --replace-fail "bamf_name" "\"${pkgs.bamf}/libexec/bamf/bamfdaemon\""
+	'';
 }
