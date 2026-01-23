@@ -12,5 +12,15 @@
       packages = forAllSystems (pkgs:
         import ./. { inherit pkgs; }
       );
+
+      overlays = forAllSystems (pkgs:
+        let
+          unityxPkgs = import ./. { inherit pkgs; };
+        in {
+          default = final: prev: {
+            unityx = unityxPkgs;
+          };
+        }
+      );
     };
 }
