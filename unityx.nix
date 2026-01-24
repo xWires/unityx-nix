@@ -8,6 +8,14 @@
 	windowck-plugin,
 }:
 
+let
+  pythonWithPackages = pkgs.python3.withPackages(ps: with ps; [
+    psutil
+    pydbus
+    pygobject3
+    pyyaml
+  ]);
+in
 stdenv.mkDerivation {
 	pname = "unityx";
 	version = "10.0.0";
@@ -28,6 +36,7 @@ stdenv.mkDerivation {
 
 	nativeBuildInputs = with pkgs; [
 		cmake
+		makeWrapper
 		pkg-config
 	];
 
@@ -51,6 +60,7 @@ stdenv.mkDerivation {
 		networkmanagerapplet
 		nux
 		plotinus
+		pythonWithPackages
 		windowck-plugin
 		xfce.xfce4-panel
 		xorg.libX11
@@ -73,12 +83,10 @@ stdenv.mkDerivation {
     substituteInPlace $out/bin/unityx \
       --replace-fail "bamf_name" "\"${pkgs.bamf}/libexec/bamf/bamfdaemon\""
 
+    # Fix for "ImportError: cannot import name Gio, introspection typelib not found"
+    # https://github.com/NixOS/nixpkgs/issues/420899
     wrapProgram $out/bin/unityx \
-      --set PATH ${lib.makeBinPath [
-        pkgs.python313Packages.psutil
-    		pkgs.python313Packages.pydbus
-    		pkgs.python313Packages.pyyaml
-      ]}
+      --set GI_TYPELIB_PATH ${pkgs.glib.out}/lib/girepository-1.0
 	'';
 
 	passthru = {
