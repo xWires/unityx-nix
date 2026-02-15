@@ -1,11 +1,11 @@
 {
-	stdenv,
-	pkgs,
-	lib,
-	libunity,
-	nux,
-	plotinus,
-	windowck-plugin,
+  stdenv,
+  pkgs,
+  lib,
+  libunity,
+  nux,
+  plotinus,
+  windowck-plugin,
 }:
 
 let
@@ -17,79 +17,82 @@ let
   ]);
 in
 stdenv.mkDerivation {
-	pname = "unityx";
-	version = "10.0.0";
+  pname = "unityx";
+  version = "10.0.0";
 
-	src = pkgs.fetchFromGitLab {
-		owner = "ubuntu-unity";
-		repo = "unity-x/unityx";
-		rev = "2642726dba170fadf0e90bef5a75948085355754";
-		hash = "sha256-RCTYRCzDB3eNyZqU/MBvydKQCbQpYqFDYUTZCUa6boM=";
-	};
+  src = pkgs.fetchFromGitLab {
+    owner = "ubuntu-unity";
+    repo = "unity-x/unityx";
+    rev = "2642726dba170fadf0e90bef5a75948085355754";
+    hash = "sha256-RCTYRCzDB3eNyZqU/MBvydKQCbQpYqFDYUTZCUa6boM=";
+  };
 
-	patches = [
-	  ./unityx-bamf_name.patch
-	  ./unityx-desktop-type.patch
-		./unityx-includes.patch
-		./unityx-xsession-location.patch
-	];
+  patches = [
+    ./unityx-bamf_name.patch
+    ./unityx-desktop-type.patch
+    ./unityx-includes.patch
+    ./unityx-xsession-location.patch
+  ];
 
-	nativeBuildInputs = with pkgs; [
-		cmake
-		makeWrapper
-		pkg-config
-	];
+  nativeBuildInputs = with pkgs; [
+    autoPatchelfHook
+    cmake
+    makeWrapper
+    pkg-config
+  ];
 
-	buildInputs = with pkgs; [
-		appstream-glib
-		bamf
-		boost177
-		cairo
-		dee
-		geis
-		glib
-		gtk3
-		json-glib
-		libdbusmenu
-		libindicator-gtk3
-		libnotify
-		libsigcxx
-		libstartup_notification
-		libunity
-		nemo
-		networkmanagerapplet
-		nux
-		plotinus
-		pythonWithPackages
-		windowck-plugin
-		xfce.xfce4-panel
-		xorg.libX11
-		xorg.libXfixes
-		xorg.libXi
-		xorg.libXrender
-		zeitgeist
-	];
+  buildInputs = with pkgs; [
+    appstream-glib
+    bamf
+    boost177
+    cairo
+    dee
+    geis
+    glib
+    gobject-introspection
+    gtk3
+    json-glib
+    libappindicator-gtk3
+    libdbusmenu
+    libindicator-gtk3
+    libnotify
+    libsigcxx
+    libstartup_notification
+    libunity
+    nemo
+    networkmanagerapplet
+    nux
+    plotinus
+    pythonWithPackages
+    windowck-plugin
+    xfce.xfce4-panel
+    xorg.libX11
+    xorg.libXfixes
+    xorg.libXi
+    xorg.libXrender
+    zeitgeist
+  ];
 
-	cmakeFlags = [
-	  "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
-	  "-DGSETTINGS_LOCALINSTALL=ON"
-	];
+  cmakeFlags = [
+    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
+    "-DGSETTINGS_LOCALINSTALL=ON"
+  ];
 
-	buildPhase = ''
-		make -j$(nproc)
-	'';
+  buildPhase = ''
+    make -j$(nproc)
+  '';
 
-	postInstall = ''
+  postInstall = ''
     substituteInPlace $out/bin/unityx \
       --replace-fail "bamf_name" "\"${pkgs.bamf}/libexec/bamf/bamfdaemon\""
 
     # Fix for "ImportError: cannot import name Gio, introspection typelib not found"
     # https://github.com/NixOS/nixpkgs/issues/420899
     wrapProgram $out/bin/unityx \
-      --set GI_TYPELIB_PATH ${pkgs.glib.out}/lib/girepository-1.0
-	'';
+      --set GI_TYPELIB_PATH "${pkgs.gtk3}/lib/girepository-1.0:${pkgs.at-spi2-atk}/lib/girepository-1.0:${pkgs.gdk-pixbuf}/lib/girepository-1.0:${pkgs.harfbuzz}/lib/girepository-1.0:${pkgs.pango.out}/lib/girepository-1.0:${pkgs.gobject-introspection}/lib/girepository-1.0:${pkgs.libappindicator-gtk3}/lib/girepository-1.0:${pkgs.libnotify}/lib/girepository-1.0"
+  '';
 
-	passthru = {
-	  providedSessions = [ "unityx" ];
-	};
+  passthru = {
+    providedSessions = [ "unityx" ];
+  };
 }
