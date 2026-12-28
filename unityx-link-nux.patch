@@ -1,0 +1,22 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 04e8cb6..aa041bb 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -167,4 +167,6 @@
+ find_package (PkgConfig)
++pkg_get_variable (NUX_INCLUDEDIR nux-4.0 includedir)
++include_directories ("${NUX_INCLUDEDIR}/Nux-4.0")
+ execute_process (COMMAND ${PKG_CONFIG_EXECUTABLE} gtk+-3.0 --variable prefix OUTPUT_VARIABLE GTK_PREFIX OUTPUT_STRIP_TRAILING_WHITESPACE)
+ execute_process (COMMAND ${PKG_CONFIG_EXECUTABLE} unity --variable lensesdir OUTPUT_VARIABLE LENSES_DIR OUTPUT_STRIP_TRAILING_WHITESPACE)
+ execute_process (COMMAND ${PKG_CONFIG_EXECUTABLE} indicator3-0.4 --variable indicatordir OUTPUT_VARIABLE INDICATORDIR OUTPUT_STRIP_TRAILING_WHITESPACE)
+diff --git a/unity-shared/CMakeLists.txt b/unity-shared/CMakeLists.txt
+index 55bd30d..8fb99d1 100644
+--- a/unity-shared/CMakeLists.txt
++++ b/unity-shared/CMakeLists.txt
+@@ -93,7 +93,7 @@ endif()
+ 
+ add_library (unity-shared STATIC ${UNITY_SHARED_SOURCES})
+-target_link_libraries (unity-shared ${LIBS})
++target_link_libraries (unity-shared ${LIBS} nux-4.0)
+ add_dependencies (unity-shared unityx-core-${UNITY_API_VERSION})
+ add_pch(pch/unity-shared_pch.hh unity-shared)

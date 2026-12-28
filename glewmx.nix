@@ -28,7 +28,7 @@ stdenv.mkDerivation {
 
 	buildInputs = with pkgs; [
 		libGL
-		xorg.libX11
+		libx11
 	];
 
 	configurePhase = ''

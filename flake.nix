@@ -1,6 +1,6 @@
 {
   inputs = {
-    nixpkgs.url = "https://github.com/NixOS/nixpkgs/tarball/nixos-25.05";
+    nixpkgs.url = "https://github.com/NixOS/nixpkgs/tarball/nixos-unstable";
   };
 
   outputs = { self, nixpkgs, ... }:

@@ -21,8 +21,8 @@ stdenv.mkDerivation {
   version = "10.0.0";
 
   src = pkgs.fetchFromGitLab {
-    owner = "ubuntu-unity";
-    repo = "unity-x/unityx";
+    owner = "ubuntu-remixes";
+    repo = "ubuntu-unity-archive/unity-x/unityx";
     rev = "2642726dba170fadf0e90bef5a75948085355754";
     hash = "sha256-RCTYRCzDB3eNyZqU/MBvydKQCbQpYqFDYUTZCUa6boM=";
   };
@@ -31,6 +31,7 @@ stdenv.mkDerivation {
     ./unityx-bamf_name.patch
     ./unityx-desktop-type.patch
     ./unityx-includes.patch
+    ./unityx-link-nux.patch
     ./unityx-xsession-location.patch
   ];
 
@@ -44,7 +45,7 @@ stdenv.mkDerivation {
   buildInputs = with pkgs; [
     appstream-glib
     bamf
-    boost177
+    boost178
     cairo
     dee
     geis
@@ -56,20 +57,20 @@ stdenv.mkDerivation {
     libdbusmenu
     libindicator-gtk3
     libnotify
-    libsigcxx
+    libsigcxx_2_0
     libstartup_notification
     libunity
+    libx11
+    libxfixes
+    libxi
+    libxrender
     nemo
     networkmanagerapplet
     nux
     plotinus
     pythonWithPackages
     windowck-plugin
-    xfce.xfce4-panel
-    xorg.libX11
-    xorg.libXfixes
-    xorg.libXi
-    xorg.libXrender
+    xfce4-panel
     zeitgeist
   ];
 

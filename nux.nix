@@ -20,9 +20,9 @@ stdenv.mkDerivation {
 	version = "1.0.0";
 
 	src = pkgs.fetchgit {
-		url = "https://git.launchpad.net/ubuntu/+source/nux";
-		rev = "04631bbdb2b3401ffa8f2c3fc8c178316a4f5c50";
-		hash = "sha256-vL2ALFdU7uGnnXF+pCETRhiO3NCjnsYbN4RA7sLfmMQ=";
+		url = "https://gitlab.com/ubuntu-unity/unity/nux.git";
+		rev = "2c1878a8dae9c63ccc1efb9fad0943d14fe782a6";
+		hash = "sha256-T8ulZrVmuaYiSVYPeRiiSoRBFYWm3mFGgyEbgHBah8Y=";
 	};
 
 	nativeBuildInputs = with pkgs; [
@@ -30,6 +30,7 @@ stdenv.mkDerivation {
 		gnome-common
 		libtool
 		pkg-config
+    quilt
 		which
 	];
 
@@ -41,32 +42,34 @@ stdenv.mkDerivation {
 		glewmx
 		glib
 		ibus
+    icu
 		libGL
 		libGLU
-		libsigcxx
+		libsigcxx_2_0
+		libx11
+		libxcomposite
+		libxdamage
+		libxinerama
+		libxxf86vm
 		pango
 		pciutils
-		pcre
-		xorg.libX11
-		xorg.libXcomposite
-		xorg.libXdamage
-		xorg.libXinerama
-		xorg.libXxf86vm
+		pcre2
 	];
 
 	propagatedBuildInputs = with pkgs; [
 		glewmx
 		libGLU
-		pcre
-		xorg.libX11
-		xorg.libXcomposite
-		xorg.libXdamage
-		xorg.libXinerama
-		xorg.libXxf86vm
+		libx11
+		libxcomposite
+		libxdamage
+		libxinerama
+		libxxf86vm
+		pcre2
 	];
 
 	configurePhase = ''
-		patch -p1 < debian/patches/no-Werror.patch
+    export QUILT_PATCHES=debian/patches
+    quilt push -a
 		
 		./autogen.sh
 		./configure --prefix=$out

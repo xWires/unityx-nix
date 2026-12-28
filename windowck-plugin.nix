@@ -18,16 +18,16 @@ stdenv.mkDerivation {
 
 	nativeBuildInputs = with pkgs; [
 		pkg-config
-		xfce.xfce4-dev-tools
+		xfce4-dev-tools
 	];
 
 	buildInputs = with pkgs; [
 		gtk3
 		libwnck
-		xfce.libxfce4ui
-		xfce.xfce4-panel
-		xfce.xfconf
-		xorg.libX11
+		libx11
+		libxfce4ui
+		xfce4-panel
+		xfconf
 	];
 
 	configurePhase = ''

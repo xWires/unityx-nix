@@ -2,14 +2,14 @@
   "nodes": {
     "nixpkgs": {
       "locked": {
-        "lastModified": 1767313136,
-        "narHash": "sha256-16KkgfdYqjaeRGBaYsNrhPRRENs0qzkQVUooNHtoy2w=",
+        "lastModified": 1798271609,
+        "narHash": "sha256-RyqXT19cGiIB62mtaHsO+FqelbvC+LbF0q211xQyCxY=",
         "type": "tarball",
-        "url": "https://github.com/NixOS/nixpkgs/tarball/nixos-25.05"
+        "url": "https://github.com/NixOS/nixpkgs/tarball/nixos-unstable"
       },
       "original": {
         "type": "tarball",
-        "url": "https://github.com/NixOS/nixpkgs/tarball/nixos-25.05"
+        "url": "https://github.com/NixOS/nixpkgs/tarball/nixos-unstable"
       }
     },
     "root": {
